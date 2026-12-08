@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Helvetica, Arial, sans-serif; font-size: 11px; color: #333; }
+        h1 { color: #1b5e20; text-align: center; border-bottom: 2px solid #1b5e20; padding-bottom: 6px; }
+        .venta-box { border: 1px solid #ccc; margin-bottom: 15px; padding: 8px; }
+        .venta-header { background-color: #e8f5e9; padding: 6px; font-weight: bold; margin-bottom: 6px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 5px; }
+        th { background-color: #2e7d32; color: white; padding: 5px; text-align: left; }
+        td { border-bottom: 1px solid #ddd; padding: 5px; }
+        .text-right { text-align: right; }
+        .total-venta { text-align: right; font-weight: bold; margin-top: 6px; color: #1b5e20; }
+        .gran-total { background-color: #1b5e20; color: white; padding: 10px; text-align: right; font-size: 14px; font-weight: bold; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <h1>SUPERTIENDA, S.A. - INFORME DE VENTAS SELECCIONADAS</h1>
+    {% for venta in ventas %}
+    <div class="venta-box">
+        <div class="venta-header">
+            Venta #{{ venta.id }} | Fecha: {{ venta.fecha_hora|date:"d/m/Y H:i" }} | Cliente: {{ venta.cliente.nombres }} {{ venta.cliente.apellidos }} (DPI: {{ venta.cliente.dpi }}) | Vendedor: {{ venta.vendedor.nombres }} {{ venta.vendedor.apellidos }}
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th class="text-right">Cantidad</th>
+                    <th class="text-right">Precio Unitario</th>
+                    <th class="text-right">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in venta.detalles.all %}
+                <tr>
+                    <td>{{ d.producto.nombre }} ({{ d.producto.presentacion }})</td>
+                    <td class="text-right">{{ d.cantidad }}</td>
+                    <td class="text-right">Q {{ d.precio_unitario|floatformat:2 }}</td>
+                    <td class="text-right">Q {{ d.subtotal|floatformat:2 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="total-venta">Total Venta #{{ venta.id }}: Q {{ venta.total|floatformat:2 }}</div>
+    </div>
+    {% endfor %}
+    <div class="gran-total">TOTAL GENERAL DE VENTAS SELECCIONADAS: Q {{ total_general|floatformat:2 }}</div>
+</body>
+</html>

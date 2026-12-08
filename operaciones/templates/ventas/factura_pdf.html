@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Factura #{{ venta.id }}</title>
+    <style>
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            color: #333333;
+            font-size: 14px;
+            margin: 0;
+            padding: 20px;
+        }
+        .header {
+            border-bottom: 2px solid #2e502c;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .titulo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c502d;
+        }
+        .info-table {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .info-table td {
+            padding: 4px 0;
+            vertical-align: top;
+        }
+        .productos-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .productos-table th {
+            background-color: #2c5034;
+            color: white;
+            padding: 8px;
+            text-align: left;
+            font-size: 12px;
+        }
+        .productos-table td {
+            padding: 8px;
+            border-bottom: 1px solid #DDDDDD;
+            font-size: 12px;
+        }
+        .text-right {
+            text-align: right;
+        }
+        .total-row {
+            font-weight: bold;
+            background-color: #F8F9FA;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <span class="titulo">SUPERTIENDA S.A.</span>
+        <div style="float: right; text-align: right;">
+            Comprobante de Venta: <strong>#{{ venta.id }}</strong><br>
+            Fecha: {{ venta.fecha_hora|date:"d/m/Y H:i" }}
+        </div>
+    </div>
+
+    <table class="info-table">
+        <tr>
+            <td>
+                <strong>Cliente:</strong> {{ venta.cliente.nombres }} {{ venta.cliente.apellidos }}<br>
+                <strong>DPI Cliente:</strong> {{ venta.cliente.dpi }}
+            </td>
+            <td style="text-align: right;">
+                <strong>Vendedor:</strong> {{ venta.vendedor.nombres }} {{ venta.vendedor.apellidos }}
+            </td>
+        </tr>
+    </table>
+
+    <table class="productos-table">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th style="text-align: center;">Cantidad</th>
+                <th style="text-align: right;">Precio Unitario</th>
+                <th style="text-align: right;">Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for detalle in venta.detalles.all %}
+            <tr>
+                <td>{{ detalle.producto.nombre }} ({{ detalle.producto.marca }})</td>
+                <td style="text-align: center;">{{ detalle.cantidad }}</td>
+                <td style="text-align: right;">Q {{ detalle.precio_unitario }}</td>
+                <td style="text-align: right;">Q {{ detalle.subtotal }}</td>
+            </tr>
+            {% endfor %}
+            <tr class="total-row">
+                <td colspan="3" class="text-right">TOTAL GENERAL:</td>
+                <td class="text-right">Q {{ venta.total }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

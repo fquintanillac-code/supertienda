@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supertienda - {% block title %}Inicio{% endblock %}</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: #f4f6f9; color: #333; }
+        header { background: #1b5e20; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        header h1 { margin: 0; font-size: 1.5rem; }
+        nav { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn { display: inline-block; padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: bold; cursor: pointer; border: none; font-size: 14px; transition: 0.2s; }
+        .btn-nav { background: #2e7d32; color: white; border: 1px solid #a5d6a7; }
+        .btn-nav:hover { background: #388e3c; }
+        .btn-admin { background: #ffb300; color: #1b1b1b; }
+        .btn-admin:hover { background: #ffa000; }
+        .btn-primary { background: #1b5e20; color: white; }
+        .btn-primary:hover { background: #2e7d32; }
+        .container { max-width: 1100px; margin: 25px auto; padding: 0 20px; }
+        .card { background: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 20px; }
+        .alert { padding: 12px 16px; border-radius: 6px; background: #d4edda; color: #155724; margin-bottom: 15px; }
+        footer { text-align: center; padding: 20px; color: #666; font-size: 0.9rem; margin-top: 40px; border-top: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🛒 Supertienda, S.A.</h1>
+        <nav>
+            <a href="{% url 'inicio' %}" class="btn btn-nav">🏠 Inicio</a>
+            <a href="{% url 'catalogo_productos' %}" class="btn btn-nav">📦 Catálogo de Productos</a>
+            <a href="{% url 'lista_comentarios' %}" class="btn btn-nav">💬 Comentarios</a>
+            <a href="{% url 'enviar_comentario' %}" class="btn btn-nav">✍️ Dejar Comentario</a>
+            <a href="/admin/" class="btn btn-admin">🔐 Sitio Administrativo</a>
+        </nav>
+    </header>
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+    <footer>
+        La Sierra &copy; 2026 - Todos los derechos reservados.
+    </footer>
+</body>
+</html>

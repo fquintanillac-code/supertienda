@@ -1,0 +1,26 @@
+{% extends 'publico/base.html' %}
+{% block title %}Comentarios Recibidos{% endblock %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+    <h2 style="color: #1b5e20; margin: 0;">Comentarios de Nuestros Clientes</h2>
+    <div style="display: flex; gap: 10px;">
+        <a href="{% url 'enviar_comentario' %}" class="btn btn-primary">+ Nuevo Comentario</a>
+        <a href="{% url 'inicio' %}" class="btn btn-nav">← Inicio</a>
+    </div>
+</div>
+
+{% for c in comentarios %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; color: #666; font-size: 0.9rem; margin-bottom: 8px;">
+        <strong>👤 {{ c.nombre|default:"Cliente Anónimo" }}</strong>
+        <span>📅 {{ c.fecha|date:"d/m/Y H:i" }}</span>
+    </div>
+    <p style="margin: 0; font-size: 1.05rem;">{{ c.contenido }}</p>
+</div>
+{% empty %}
+<div class="card">
+    <p>Aún no hay comentarios publicados. ¡Sé el primero en opinar!</p>
+    <a href="{% url 'enviar_comentario' %}" class="btn btn-primary">Escribir Comentario</a>
+</div>
+{% endfor %}
+{% endblock %}

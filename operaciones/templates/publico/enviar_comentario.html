@@ -1,0 +1,22 @@
+{% extends 'publico/base.html' %}
+{% block title %}Enviar Comentario{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2 style="color: #1b5e20; margin-top: 0;">Envíanos tu Comentario o Sugerencia</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-weight: bold; margin-bottom: 5px;">Tu Nombre (Opcional):</label>
+            <input type="text" name="nombre" placeholder="Ej. María López (puedes dejarlo vacío)" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;">
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; font-weight: bold; margin-bottom: 5px;">Comentario *:</label>
+            <textarea name="contenido" rows="5" required placeholder="Escribe aquí tu comentario sobre nuestros productos o servicio..." style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box;"></textarea>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-primary">Publicar Comentario</button>
+            <a href="{% url 'lista_comentarios' %}" class="btn btn-nav">Cancelar / Ver Comentarios</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
