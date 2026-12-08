@@ -1,0 +1,756 @@
+[
+{
+  "model": "admin_interface.theme",
+  "pk": 1,
+  "fields": {
+    "name": "Supertienda",
+    "active": true,
+    "title": "Sitio administrativo de Supertienda, S.A.",
+    "title_color": "#F5DD5D",
+    "title_visible": true,
+    "logo": "admin-interface/logo/776645.png",
+    "logo_color": "#FFFFFF",
+    "logo_max_width": 200,
+    "logo_max_height": 50,
+    "logo_visible": true,
+    "favicon": "",
+    "env_name": "",
+    "env_color": "#E74C3C",
+    "env_visible_in_header": true,
+    "env_visible_in_favicon": true,
+    "language_chooser_active": true,
+    "language_chooser_control": "default-select",
+    "language_chooser_display": "code",
+    "css_header_background_color": "#0C4B33",
+    "css_header_text_color": "#44B78B",
+    "css_header_link_color": "#FFFFFF",
+    "css_header_link_hover_color": "#C9F0DD",
+    "css_module_background_color": "#44B78B",
+    "css_module_background_selected_color": "#FFFFCC",
+    "css_module_text_color": "#FFFFFF",
+    "css_module_link_color": "#FFFFFF",
+    "css_module_link_selected_color": "#FFFFFF",
+    "css_module_link_hover_color": "#C9F0DD",
+    "css_module_rounded_corners": true,
+    "css_generic_link_color": "#0C3C26",
+    "css_generic_link_hover_color": "#156641",
+    "css_generic_link_active_color": "#29B864",
+    "css_save_button_background_color": "#0C4B33",
+    "css_save_button_background_hover_color": "#0C3C26",
+    "css_save_button_text_color": "#FFFFFF",
+    "css_delete_button_background_color": "#BA2121",
+    "css_delete_button_background_hover_color": "#A41515",
+    "css_delete_button_text_color": "#FFFFFF",
+    "related_modal_active": true,
+    "related_modal_background_color": "#000000",
+    "related_modal_background_opacity": "0.3",
+    "related_modal_rounded_corners": true,
+    "related_modal_close_button_visible": true,
+    "list_filter_highlight": true,
+    "list_filter_dropdown": true,
+    "list_filter_sticky": true,
+    "list_filter_removal_links": true,
+    "foldable_apps": true,
+    "show_fieldsets_as_tabs": false,
+    "show_inlines_as_tabs": false,
+    "collapsible_stacked_inlines": false,
+    "collapsible_stacked_inlines_collapsed": true,
+    "collapsible_tabular_inlines": false,
+    "collapsible_tabular_inlines_collapsed": true,
+    "recent_actions_visible": false,
+    "form_actions_sticky": true,
+    "form_submit_sticky": true,
+    "form_pagination_sticky": true
+  }
+},
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "Vendedores",
+    "permissions": [
+      [
+        "view_producto",
+        "inventario",
+        "producto"
+      ],
+      [
+        "view_comentario",
+        "operaciones",
+        "comentario"
+      ],
+      [
+        "add_detalleventa",
+        "operaciones",
+        "detalleventa"
+      ],
+      [
+        "change_detalleventa",
+        "operaciones",
+        "detalleventa"
+      ],
+      [
+        "view_detalleventa",
+        "operaciones",
+        "detalleventa"
+      ],
+      [
+        "add_venta",
+        "operaciones",
+        "venta"
+      ],
+      [
+        "view_venta",
+        "operaciones",
+        "venta"
+      ],
+      [
+        "add_cliente",
+        "personas",
+        "cliente"
+      ],
+      [
+        "change_cliente",
+        "personas",
+        "cliente"
+      ],
+      [
+        "view_cliente",
+        "personas",
+        "cliente"
+      ],
+      [
+        "view_vendedor",
+        "personas",
+        "vendedor"
+      ]
+    ]
+  }
+},
+{
+  "model": "auth.group",
+  "fields": {
+    "name": "Supervisores",
+    "permissions": [
+      [
+        "add_logentry",
+        "admin",
+        "logentry"
+      ],
+      [
+        "change_logentry",
+        "admin",
+        "logentry"
+      ],
+      [
+        "delete_logentry",
+        "admin",
+        "logentry"
+      ],
+      [
+        "view_logentry",
+        "admin",
+        "logentry"
+      ],
+      [
+        "add_theme",
+        "admin_interface",
+        "theme"
+      ],
+      [
+        "change_theme",
+        "admin_interface",
+        "theme"
+      ],
+      [
+        "delete_theme",
+        "admin_interface",
+        "theme"
+      ],
+      [
+        "view_theme",
+        "admin_interface",
+        "theme"
+      ],
+      [
+        "add_group",
+        "auth",
+        "group"
+      ],
+      [
+        "change_group",
+        "auth",
+        "group"
+      ],
+      [
+        "delete_group",
+        "auth",
+        "group"
+      ],
+      [
+        "view_group",
+        "auth",
+        "group"
+      ],
+      [
+        "add_permission",
+        "auth",
+        "permission"
+      ],
+      [
+        "change_permission",
+        "auth",
+        "permission"
+      ],
+      [
+        "delete_permission",
+        "auth",
+        "permission"
+      ],
+      [
+        "view_permission",
+        "auth",
+        "permission"
+      ],
+      [
+        "add_user",
+        "auth",
+        "user"
+      ],
+      [
+        "change_user",
+        "auth",
+        "user"
+      ],
+      [
+        "delete_user",
+        "auth",
+        "user"
+      ],
+      [
+        "view_user",
+        "auth",
+        "user"
+      ],
+      [
+        "add_contenttype",
+        "contenttypes",
+        "contenttype"
+      ],
+      [
+        "change_contenttype",
+        "contenttypes",
+        "contenttype"
+      ],
+      [
+        "delete_contenttype",
+        "contenttypes",
+        "contenttype"
+      ],
+      [
+        "view_contenttype",
+        "contenttypes",
+        "contenttype"
+      ],
+      [
+        "add_producto",
+        "inventario",
+        "producto"
+      ],
+      [
+        "change_producto",
+        "inventario",
+        "producto"
+      ],
+      [
+        "delete_producto",
+        "inventario",
+        "producto"
+      ],
+      [
+        "view_producto",
+        "inventario",
+        "producto"
+      ],
+      [
+        "add_comentario",
+        "operaciones",
+        "comentario"
+      ],
+      [
+        "change_comentario",
+        "operaciones",
+        "comentario"
+      ],
+      [
+        "delete_comentario",
+        "operaciones",
+        "comentario"
+      ],
+      [
+        "view_comentario",
+        "operaciones",
+        "comentario"
+      ],
+      [
+        "add_detalleventa",
+        "operaciones",
+        "detalleventa"
+      ],
+      [
+        "change_detalleventa",
+        "operaciones",
+        "detalleventa"
+      ],
+      [
+        "delete_detalleventa",
+        "operaciones",
+        "detalleventa"
+      ],
+      [
+        "view_detalleventa",
+        "operaciones",
+        "detalleventa"
+      ],
+      [
+        "add_venta",
+        "operaciones",
+        "venta"
+      ],
+      [
+        "change_venta",
+        "operaciones",
+        "venta"
+      ],
+      [
+        "delete_venta",
+        "operaciones",
+        "venta"
+      ],
+      [
+        "view_venta",
+        "operaciones",
+        "venta"
+      ],
+      [
+        "add_cliente",
+        "personas",
+        "cliente"
+      ],
+      [
+        "change_cliente",
+        "personas",
+        "cliente"
+      ],
+      [
+        "delete_cliente",
+        "personas",
+        "cliente"
+      ],
+      [
+        "view_cliente",
+        "personas",
+        "cliente"
+      ],
+      [
+        "add_vendedor",
+        "personas",
+        "vendedor"
+      ],
+      [
+        "change_vendedor",
+        "personas",
+        "vendedor"
+      ],
+      [
+        "delete_vendedor",
+        "personas",
+        "vendedor"
+      ],
+      [
+        "view_vendedor",
+        "personas",
+        "vendedor"
+      ],
+      [
+        "add_session",
+        "sessions",
+        "session"
+      ],
+      [
+        "change_session",
+        "sessions",
+        "session"
+      ],
+      [
+        "delete_session",
+        "sessions",
+        "session"
+      ],
+      [
+        "view_session",
+        "sessions",
+        "session"
+      ]
+    ]
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$260000$LCaBq2mcAzn588yDBUssKm$NUVw/AkD/CkR1WM8JW6R/9cbClzB+pMpjcyrtEueLWM=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "Vendedor",
+    "first_name": "Lourdes",
+    "last_name": "Cerna",
+    "email": "lulu@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-25T01:16:06Z",
+    "groups": [
+      [
+        "Vendedores"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$260000$l4EbJ0PDcGQRcuSAqAdGmc$+cp/4V1R92Cp9zZODSNAqohcTZBHjhLpwTv5RYSeZoU=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "admi1",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-04T01:33:30.411Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$260000$HZbaPKwfuavb8iEJVTfsiR$HAn/CtpbgP0gUd85VZ2JUHT2Cw1bonZsjR9KmPHUGX4=",
+    "last_login": "2026-12-08T03:03:05.088Z",
+    "is_superuser": true,
+    "username": "admin2",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin2@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-04T01:41:06.738Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$260000$2oM6Sc4XQmHc61MBqdQoMF$FfYO23Howz38fMzHy0e8t8MwbMy8agj0axip67aMzyI=",
+    "last_login": "2026-12-08T02:41:11.459Z",
+    "is_superuser": false,
+    "username": "lourdes",
+    "first_name": "Lourdes Raquel",
+    "last_name": "Cerna Acevedo",
+    "email": "lulu@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-07T23:38:52Z",
+    "groups": [
+      [
+        "Vendedores"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$260000$65Jp4ztqHpxchnzNL0Gom4$aVUrtwwg27tzAqowZ6g+aXzYTxyW+Dmq5oq0mXlkyYk=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "supervisor1",
+    "first_name": "THALITA MARIA",
+    "last_name": "MAS RUANO",
+    "email": "tali@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-08T01:06:30Z",
+    "groups": [
+      [
+        "Supervisores"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "inventario.producto",
+  "pk": 3,
+  "fields": {
+    "codigo": "A01",
+    "nombre": "Arroz Blanco",
+    "marca": "MACARENA",
+    "presentacion": "400 GRAMOS",
+    "costo_compra": "3.75",
+    "precio_venta": "6.50",
+    "activo": true,
+    "imagen": "productos/ARROZ_BLANCO.jpg"
+  }
+},
+{
+  "model": "inventario.producto",
+  "pk": 4,
+  "fields": {
+    "codigo": "A002",
+    "nombre": "AZUCAR BLANCA",
+    "marca": "CAÑA REAL",
+    "presentacion": "1.08 LB",
+    "costo_compra": "4.00",
+    "precio_venta": "7.80",
+    "activo": true,
+    "imagen": "productos/AZUCAR.webp"
+  }
+},
+{
+  "model": "inventario.producto",
+  "pk": 5,
+  "fields": {
+    "codigo": "A003",
+    "nombre": "MASECA",
+    "marca": "MASECA",
+    "presentacion": "4.4 LB",
+    "costo_compra": "10.00",
+    "precio_venta": "15.00",
+    "activo": true,
+    "imagen": "productos/MASECA.jpg"
+  }
+},
+{
+  "model": "inventario.producto",
+  "pk": 6,
+  "fields": {
+    "codigo": "A004",
+    "nombre": "CONSOME",
+    "marca": "MALHER",
+    "presentacion": "454 G",
+    "costo_compra": "22.00",
+    "precio_venta": "31.00",
+    "activo": true,
+    "imagen": "productos/CONSOME.jpg"
+  }
+},
+{
+  "model": "inventario.producto",
+  "pk": 7,
+  "fields": {
+    "codigo": "A005",
+    "nombre": "PAN SANDWICH",
+    "marca": "BIMBO",
+    "presentacion": "450G",
+    "costo_compra": "23.00",
+    "precio_venta": "38.00",
+    "activo": true,
+    "imagen": "productos/PAN.jpg"
+  }
+},
+{
+  "model": "inventario.producto",
+  "pk": 8,
+  "fields": {
+    "codigo": "A006",
+    "nombre": "MANZANA ROJA",
+    "marca": "DOLE",
+    "presentacion": "LIBRA",
+    "costo_compra": "6.00",
+    "precio_venta": "11.00",
+    "activo": true,
+    "imagen": "productos/MANZANA.jpg"
+  }
+},
+{
+  "model": "inventario.producto",
+  "pk": 9,
+  "fields": {
+    "codigo": "A007",
+    "nombre": "UVA VERDE",
+    "marca": "DOLE",
+    "presentacion": "LIBRA",
+    "costo_compra": "12.00",
+    "precio_venta": "27.00",
+    "activo": true,
+    "imagen": "productos/UVA.jpg"
+  }
+},
+{
+  "model": "inventario.producto",
+  "pk": 10,
+  "fields": {
+    "codigo": "A008",
+    "nombre": "CERVEZA",
+    "marca": "GALLO",
+    "presentacion": "PAQUETE DE 15UNIDADES  DE 12 OZ",
+    "costo_compra": "88.00",
+    "precio_venta": "115.00",
+    "activo": true,
+    "imagen": "productos/CERVEZA.jpg"
+  }
+},
+{
+  "model": "personas.cliente",
+  "pk": 2,
+  "fields": {
+    "dpi": "3224833185987",
+    "nombres": "Thiago",
+    "apellidos": "Córdova",
+    "telefonos": "89086782",
+    "email": "thiago@gmail.com",
+    "direccion": "barrio el Venado, Zona 1 Poptún, Petén",
+    "activo": true
+  }
+},
+{
+  "model": "personas.cliente",
+  "pk": 3,
+  "fields": {
+    "dpi": "8965357932567",
+    "nombres": "Lesvin",
+    "apellidos": "Gonzales",
+    "telefonos": "78095678",
+    "email": "lesvin@gmail.com",
+    "direccion": "Barrio Las Delicias, Zona 1 Poptún, Petén",
+    "activo": true
+  }
+},
+{
+  "model": "personas.cliente",
+  "pk": 4,
+  "fields": {
+    "dpi": "6702578936789",
+    "nombres": "Yolanda",
+    "apellidos": "Betancur Molina",
+    "telefonos": "45678798",
+    "email": "yoli@gmail.com",
+    "direccion": "...",
+    "activo": true
+  }
+},
+{
+  "model": "personas.vendedor",
+  "pk": 3,
+  "fields": {
+    "dpi": "3224233185110",
+    "nombres": "Trinidad",
+    "apellidos": "Orrego",
+    "telefonos": "56252654",
+    "email": "titi@gmail.com",
+    "direccion": "barrio el Tamarindal, zona1, Zacapa",
+    "activo": true
+  }
+},
+{
+  "model": "personas.vendedor",
+  "pk": 4,
+  "fields": {
+    "dpi": "7823567812341",
+    "nombres": "Flavio",
+    "apellidos": "Quintanilla",
+    "telefonos": "32568909",
+    "email": "fquintanillac@miumg.edu.gt",
+    "direccion": "Barrio Ixobel, Zona 3 Poptún, Petén",
+    "activo": true
+  }
+},
+{
+  "model": "operaciones.venta",
+  "pk": 3,
+  "fields": {
+    "fecha_hora": "2026-12-08T01:25:11Z",
+    "vendedor": 3,
+    "cliente": 2
+  }
+},
+{
+  "model": "operaciones.venta",
+  "pk": 4,
+  "fields": {
+    "fecha_hora": "2026-12-08T02:42:05Z",
+    "vendedor": 3,
+    "cliente": 2
+  }
+},
+{
+  "model": "operaciones.venta",
+  "pk": 5,
+  "fields": {
+    "fecha_hora": "2026-12-08T02:42:05Z",
+    "vendedor": 3,
+    "cliente": 2
+  }
+},
+{
+  "model": "operaciones.detalleventa",
+  "pk": 4,
+  "fields": {
+    "venta": 3,
+    "producto": 7,
+    "cantidad": 2,
+    "precio_unitario": "38.00"
+  }
+},
+{
+  "model": "operaciones.detalleventa",
+  "pk": 5,
+  "fields": {
+    "venta": 3,
+    "producto": 5,
+    "cantidad": 1,
+    "precio_unitario": "15.00"
+  }
+},
+{
+  "model": "operaciones.detalleventa",
+  "pk": 6,
+  "fields": {
+    "venta": 4,
+    "producto": 10,
+    "cantidad": 3,
+    "precio_unitario": "115.00"
+  }
+},
+{
+  "model": "operaciones.detalleventa",
+  "pk": 7,
+  "fields": {
+    "venta": 5,
+    "producto": 10,
+    "cantidad": 3,
+    "precio_unitario": "115.00"
+  }
+},
+{
+  "model": "operaciones.comentario",
+  "pk": 1,
+  "fields": {
+    "fecha": "2026-12-08T02:45:56.485Z",
+    "nombre": "anonimo",
+    "contenido": "mala atención en mi compra"
+  }
+},
+{
+  "model": "operaciones.comentario",
+  "pk": 2,
+  "fields": {
+    "fecha": "2026-12-08T03:01:04.468Z",
+    "nombre": "Gabriela",
+    "contenido": "No me cambiaron mis producto vencido"
+  }
+}
+]
